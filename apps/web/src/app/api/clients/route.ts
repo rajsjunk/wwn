@@ -12,7 +12,7 @@ import { requireTenantContext } from "@/lib/tenant";
 export async function GET() {
   try {
     const ctx = await requireTenantContext();
-    requireRole(ctx, "staff");
+    requireRole(ctx, "receptionist");
 
     const db = getDb();
     const clients = await db

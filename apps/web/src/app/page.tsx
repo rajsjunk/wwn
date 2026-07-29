@@ -7,7 +7,7 @@ const features = [
   },
   {
     title: "Role-based access",
-    body: "Owners, admins, trainers, staff, and clients — each with scoped permissions inside their workspace.",
+    body: "Owners, managers, trainers, receptionists, and clients — each with scoped permissions inside their workspace.",
   },
   {
     title: "Built to scale",
@@ -38,7 +38,7 @@ export default function HomePage() {
         </h1>
         <p className="muted" style={{ marginTop: "1rem", maxWidth: "52ch", fontSize: "1.05rem" }}>
           WWN is built for trainers, gyms, and studios — like Trainerize or Mindbody. Every
-          business gets its own organization. Invite trainers, staff, and clients with zero data
+          business gets its own organization. Invite managers, trainers, receptionists, and clients with zero data
           sharing between businesses.
         </p>
         <CtaLinks />

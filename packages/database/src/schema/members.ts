@@ -51,7 +51,7 @@ export const organizationMembers = pgTable(
   }),
 );
 
-/** Pending invitations for trainers, staff, and clients. */
+/** Pending invitations for managers, trainers, receptionists, and clients. */
 export const organizationInvitations = pgTable(
   "organization_invitations",
   {

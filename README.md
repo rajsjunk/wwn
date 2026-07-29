@@ -27,7 +27,7 @@ WWN is a production-oriented SaaS platform for fitness businesses (trainers, gym
 |-----------|----------------|
 | **Tenant root** | Every business is an `organizations` row |
 | **Isolation** | All tenant tables include `organization_id` (indexed) |
-| **Access control** | Roles: `owner`, `admin`, `trainer`, `staff`, `client` |
+| **Access control** | Roles: `owner`, `manager`, `trainer`, `receptionist`, `client` (+ platform owner) |
 | **Session context** | Active org stored on `sessions.active_organization_id` |
 | **Query enforcement** | `forOrganization()` helper + `requireTenantContext()` in APIs |
 | **Database RLS** | PostgreSQL policies as a safety net |

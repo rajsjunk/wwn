@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import {
   ORGANIZATION_ROLES,
+  canInviteRole,
   organizationInvitations,
   getDb,
   requireRole,
@@ -19,7 +20,7 @@ const inviteSchema = z.object({
 export async function GET() {
   try {
     const ctx = await requireTenantContext();
-    requireRole(ctx, "staff");
+    requireRole(ctx, "receptionist");
 
     const db = getDb();
     const invitations = await db
@@ -43,9 +44,17 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const ctx = await requireTenantContext();
-    requireRole(ctx, "admin");
+    requireRole(ctx, "receptionist");
 
     const body = inviteSchema.parse(await request.json());
+
+    if (!canInviteRole(ctx.role, body.role)) {
+      return NextResponse.json(
+        { error: `Your role (${ctx.role}) cannot invite a ${body.role}` },
+        { status: 403 },
+      );
+    }
+
     const db = getDb();
 
     const token = randomBytes(32).toString("hex");

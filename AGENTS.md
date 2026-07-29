@@ -47,7 +47,8 @@ pnpm build
 1. **Every tenant table** must have `organization_id` referencing `organizations.id`.
 2. **Never query tenant data** without `forOrganization(table, organizationId)` or equivalent filter.
 3. **API routes** that touch tenant data must call `requireTenantContext()` from `apps/web/src/lib/tenant.ts`.
-4. **Role checks** use `requireRole(ctx, minimumRole)` from `@wwn/database`.
+4. **Role checks** use `requireRole(ctx, minimumRole)` — hierarchy: owner → manager → trainer → receptionist → client.
+5. **Platform owner** is `users.is_platform_owner` — use `requirePlatformOwner()` for platform-level routes.
 5. Add RLS policies in `packages/database/sql/rls.sql` for new tenant tables.
 
 ### Auth cookies

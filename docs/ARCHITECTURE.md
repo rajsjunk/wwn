@@ -7,6 +7,14 @@ WWN is a **multi-tenant SaaS** platform where each fitness business (trainer, gy
 ## Tenant Model
 
 ```
+Platform Owner          ← users.is_platform_owner (above all orgs)
+    ↓
+Organization            ← tenant root (gym / studio / trainer business)
+    ↓
+Owner → Manager → Trainer → Receptionist → Client
+```
+
+```
 Organization (tenant root)
 ├── OrganizationMember (user + role)
 ├── OrganizationInvitation
@@ -19,11 +27,13 @@ Organization (tenant root)
 
 | Role | Description |
 |------|-------------|
-| `owner` | Created the business; full control |
-| `admin` | Manage staff, clients, settings |
+| `owner` | Created the business; full control within the org |
+| `manager` | Manage trainers, receptionists, clients, and settings |
 | `trainer` | Manage assigned clients |
-| `staff` | Front-desk / operational access |
+| `receptionist` | Front-desk access; can invite clients |
 | `client` | End user being trained |
+
+**Platform Owner** (`users.is_platform_owner`) sits above all organizations and manages the SaaS platform itself.
 
 A single user can belong to **multiple organizations** with different roles (e.g. trainer at Gym A, client at Studio B).
 

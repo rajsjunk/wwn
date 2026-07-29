@@ -193,9 +193,9 @@ function WorkspaceStats({
       <section className="card">
         <h2 style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>Pending invitations</h2>
         <p className="muted">{invitations.length} invitation(s) in this workspace</p>
-        {role === "owner" || role === "admin" ? (
+        {role === "owner" || role === "manager" ? (
           <p className="muted" style={{ marginTop: "0.5rem", fontSize: "0.85rem" }}>
-            Use POST /api/invitations to invite trainers, staff, or clients.
+            Use POST /api/invitations to invite managers, trainers, receptionists, or clients.
           </p>
         ) : null}
       </section>
