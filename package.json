@@ -1,0 +1,22 @@
+{
+  "name": "wwn",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:generate": "pnpm --filter @wwn/database db:generate",
+    "db:migrate": "pnpm --filter @wwn/database db:migrate",
+    "db:studio": "pnpm --filter @wwn/database db:studio",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

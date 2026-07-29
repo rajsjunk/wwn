@@ -1,0 +1,33 @@
+{
+  "name": "@wwn/web",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@wwn/auth": "workspace:*",
+    "@wwn/database": "workspace:*",
+    "better-auth": "^1.2.4",
+    "drizzle-orm": "^0.45.2",
+    "next": "^15.2.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "postgres": "^3.4.5",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.2.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
