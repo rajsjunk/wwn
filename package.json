@@ -10,7 +10,9 @@
     "db:generate": "pnpm --filter @wwn/database db:generate",
     "db:migrate": "pnpm --filter @wwn/database db:migrate",
     "db:studio": "pnpm --filter @wwn/database db:studio",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "build:production": "pnpm db:migrate && turbo run build --filter=@wwn/web",
+    "start:production": "pnpm --filter @wwn/web start"
   },
   "devDependencies": {
     "turbo": "^2.4.4",

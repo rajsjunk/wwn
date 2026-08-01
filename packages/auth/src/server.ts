@@ -28,7 +28,10 @@ export function createAuth() {
         maxAge: 60 * 5,
       },
     },
-    trustedOrigins: [process.env.BETTER_AUTH_URL ?? "http://localhost:3000"],
+    trustedOrigins: [
+      process.env.BETTER_AUTH_URL,
+      process.env.NEXT_PUBLIC_APP_URL,
+    ].filter((url): url is string => Boolean(url)),
     secret: process.env.BETTER_AUTH_SECRET,
     baseURL: process.env.BETTER_AUTH_URL,
     advanced: {

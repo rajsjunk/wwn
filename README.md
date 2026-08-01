@@ -69,6 +69,16 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Deploy to production
+
+See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for step-by-step instructions (Vercel + Neon recommended).
+
+Quick summary:
+1. Create a Neon PostgreSQL database
+2. Import the repo in Vercel with **Root Directory** = `apps/web`
+3. Set `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`
+4. Deploy and open your `*.vercel.app` URL in Safari
+
 ### Scripts
 
 | Command | Description |

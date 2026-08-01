@@ -25,6 +25,10 @@ docker compose up -d   # PostgreSQL on :5432, Redis on :6379
 pnpm dev               # Next.js on :3000 (from repo root)
 ```
 
+### Production deploy
+
+See `docs/DEPLOYMENT.md`. Vercel: set **Root Directory** to `apps/web`. Required env vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`.
+
 Copy `.env.example` to `.env` before first run. `DATABASE_URL` must match docker-compose credentials.
 
 ### Install / update
